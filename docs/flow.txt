@@ -1,0 +1,25 @@
+PART-1
+______
+
+1. First record all ASCII
+2. Merge all ascii files
+3. Convert it to text file
+4. Import to excel and remove unnecessary columns
+5. Clean the data in the excel by removing unnecessary rows
+6. Sort it via time
+
+PART-2
+______
+
+1. Convert the timing in the track data from IST to CST
+
+PART-3
+______
+
+1. Now select all TANs & ICAO from the track data and then filter it from the merged excel.
+2. NOTE - Create different sheet for all the rows in the track data.
+
+
+
+
+8003 --> 1,2,3,4

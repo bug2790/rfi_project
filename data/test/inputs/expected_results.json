@@ -1,0 +1,104 @@
+{
+  "duplicates": 12,
+  "rows": [
+    {
+      "row": 1,
+      "scenario": "TAN only, ICAO blank (+ duplicated pings)",
+      "ICAO": "",
+      "TAN": "5533",
+      "window_cst": "29/11 19:29 - 29/11 22:07",
+      "expected_status": "Found",
+      "expected_pings": 34
+    },
+    {
+      "row": 2,
+      "scenario": "ICAO only, TAN blank",
+      "ICAO": "3845",
+      "TAN": "",
+      "window_cst": "29/11 13:41 - 29/11 16:24",
+      "expected_status": "Found",
+      "expected_pings": 31
+    },
+    {
+      "row": 3,
+      "scenario": "Both ICAO and TAN",
+      "ICAO": "4769",
+      "TAN": "6179",
+      "window_cst": "29/11 11:30 - 29/11 13:15",
+      "expected_status": "Found",
+      "expected_pings": 26
+    },
+    {
+      "row": 4,
+      "scenario": "Multiple ICAO codes in one cell",
+      "ICAO": "2201, 2202",
+      "TAN": "",
+      "window_cst": "29/11 16:30 - 29/11 18:00",
+      "expected_status": "Found",
+      "expected_pings": 28
+    },
+    {
+      "row": 5,
+      "scenario": "Early morning, 3-digit IST time (448)",
+      "ICAO": "",
+      "TAN": "5522",
+      "window_cst": "29/11 07:18 - 29/11 08:56",
+      "expected_status": "Found",
+      "expected_pings": 21
+    },
+    {
+      "row": 6,
+      "scenario": "Times written as free text",
+      "ICAO": "",
+      "TAN": "8003",
+      "window_cst": "29/11 14:45 - 29/11 15:40",
+      "expected_status": "Found",
+      "expected_pings": 16
+    },
+    {
+      "row": 7,
+      "scenario": "Crosses midnight in CST (2043-2303 IST)",
+      "ICAO": "7876",
+      "TAN": "6548",
+      "window_cst": "29/11 23:13 - 30/11 01:33",
+      "expected_status": "Found",
+      "expected_pings": 43
+    },
+    {
+      "row": 8,
+      "scenario": "Only pings within the 1h margin",
+      "ICAO": "",
+      "TAN": "6644",
+      "window_cst": "29/11 17:30 - 29/11 18:30",
+      "expected_status": "Margin only",
+      "expected_pings": 10
+    },
+    {
+      "row": 9,
+      "scenario": "IDs seen, but far outside the window",
+      "ICAO": "",
+      "TAN": "4187",
+      "window_cst": "29/11 08:30 - 29/11 09:30",
+      "expected_status": "Not found",
+      "expected_pings": 0
+    },
+    {
+      "row": 10,
+      "scenario": "No matching pings at all",
+      "ICAO": "9999",
+      "TAN": "9998",
+      "window_cst": "29/11 12:30 - 29/11 13:30",
+      "expected_status": "Not found",
+      "expected_pings": 0
+    },
+    {
+      "row": 11,
+      "scenario": "Blank ICAO and TAN",
+      "ICAO": "",
+      "TAN": "",
+      "window_cst": "29/11 15:30 - 29/11 16:30",
+      "expected_status": "Skipped",
+      "expected_pings": 0
+    }
+  ]
+}

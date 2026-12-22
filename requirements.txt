@@ -1,0 +1,20 @@
+# Core data processing
+pandas>=1.5.0
+openpyxl>=3.1.0
+
+# GUI framework
+customtkinter>=5.2.0
+
+# Packaging / executable creation
+pyinstaller>=6.0.0
+
+# Required dependency for pandas
+numpy>=1.24.0
+
+# Excel engine dependency
+et-xmlfile>=1.1.0
+python-dateutil>=2.8.2
+pytz>=2023.3
+
+# Optional but recommended for modern systems
+packaging>=23.0

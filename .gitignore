@@ -1,0 +1,8 @@
+﻿play/
+play-win/
+dist/
+build/
+output/
+__pycache__/
+.DS_Store
+app.spec
