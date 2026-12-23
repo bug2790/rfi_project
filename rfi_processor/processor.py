@@ -74,6 +74,7 @@ class ProcessResult:
     output_file: str
     sheets: int = 0
     statuses: dict = field(default_factory=dict)
+    rows: list = field(default_factory=list)       # one dict per RFI row, keyed by SUMMARY_HEADERS
 
     def __int__(self):
         return self.sheets
@@ -509,11 +510,17 @@ PING_HEADERS = [
 ]
 
 
-def process_files(gt_file, raw_file, output_file):
-    """gt_file: Airtrack workbook (Excel/CSV). raw_file: one path or a list of ASCII files."""
+def process_files(gt_file, raw_file, output_file, progress=None):
+    """gt_file: Airtrack workbook (Excel/CSV). raw_file: one path or a list of ASCII files.
+
+    progress: optional callable(fraction 0..1, message), called from this thread.
+    """
+    report = progress or (lambda fraction, message: None)
+    report(0.02, "Reading Airtrack workbook...")
     ref_df = next(iter(read_tables(gt_file).values()))
     ref_df = ref_df.dropna(how="all").reset_index(drop=True)
     ref_df, _ = normalize_columns(ref_df, REF_REQUIRED, REF_OPTIONAL, "Airtrack workbook")
+    report(0.08, "Reading and merging ASCII files...")
     ascii_df, qa = load_ascii(raw_file)
 
     wb = Workbook()
@@ -523,7 +530,9 @@ def process_files(gt_file, raw_file, output_file):
     result = ProcessResult(output_file=str(output_file),
                            statuses={s: 0 for s in STATUS_FILLS})
 
+    total = len(ref_df)
     for n, ref in enumerate(ref_df.to_dict("records"), 1):
+        report(0.2 + 0.7 * (n - 1) / max(total, 1), f"Matching RFI row {n} of {total}...")
         fields, pings = match_row(ref, ascii_df)
         result.statuses[fields["Status"]] += 1
         row = {
@@ -560,6 +569,8 @@ def process_files(gt_file, raw_file, output_file):
             result.sheets += 1
         summary_rows.append(row)
 
+    report(0.92, "Writing report...")
+    result.rows = summary_rows
     _write_table(ws_sum, 1, SUMMARY_HEADERS, summary_rows)
     for r_i, row in enumerate(summary_rows, 2):
         ws_sum.cell(row=r_i, column=3).fill = STATUS_FILLS[row["Status"]]
@@ -576,6 +587,7 @@ def process_files(gt_file, raw_file, output_file):
 
     _write_quality_sheet(wb.create_sheet("Data Quality"), gt_file, ref_df, qa)
     wb.save(output_file)
+    report(1.0, "Done")
     return result
 
 

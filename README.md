@@ -15,7 +15,7 @@ The application provides a modern GUI, fast backend processing, and supports bot
 * 🧹 Clean data: noise markers (`----`, `====`, `####`) blanked and flagged, numbers stored as numbers, positions also in decimal degrees
 * 🕒 Full date-times in CST and IST, including windows that cross midnight
 * 🧾 **Data Quality** sheet: what was read, merged, de-duplicated and discarded
-* 🖥 Desktop GUI, packaged as .exe / .app with PyInstaller
+* 🖥 Desktop GUI with an in-app results view (status counts, filterable per-RFI table), packaged as .exe / .app with PyInstaller
 * 🔒 Input files are only read, never modified
 
 ---
@@ -181,14 +181,25 @@ Double-click to launch.
 
 # 🧭 How to Use
 
-1. **📂 Select Airtrack (RFI) File** — Excel with `Date`, `Appeared at the time in IST`,
+The window has an **Inputs** panel on the left and a **Results** panel on the right.
+
+1. **Airtrack (RFI) file → Choose file...** — Excel with `Date`, `Appeared at the time in IST`,
    `Disappeared at the time in IST`, `ICAO`, `TAN` (and optionally `Area`, `Type of Aircraft`,
    `Coordinates`, `Exact Area`, `File number`). Several ICAO/TAN codes may share a cell (`5596, 8233`).
    Times may be `1659`, `448`, `approx 1215 hrs` or `1250/1310` (the last number is the end time).
-2. **🛰 Select ASCII File(s)** — one or more Excel/CSV files with `TIME (CST)`, `TAN`, `ICAO`
+2. **ASCII file(s) → Choose files...** — one or more Excel/CSV files with `TIME (CST)`, `TAN`, `ICAO`
    (and optionally `SOURCE`, `LATITUDE`, `LONGITUDE`, `HDG`, `SPED`, `ALT`). All files and sheets are merged.
-3. **💾 Select Output Location** — default `RFI_report.xlsx` next to the Airtrack file.
-4. **🚀 Process Data** — then open the **Summary** sheet first.
+3. **Report location → Save as...** (optional) — default `RFI_report.xlsx` next to the Airtrack file.
+4. **Process data** — the progress bar follows the work row by row. Each step shows a green tick once set.
+
+When processing finishes, the **Results** panel shows:
+
+* **Status tiles** — counts of Found, Margin only, Not found and Skipped rows, in the same colours as
+  the Excel report. Click a tile to show only those rows; click it again to show all.
+* **Results table** — one row per RFI row: ICAO, TAN, IST window, pings, coverage, position check
+  and the note explaining the status. Double-click a row to open the report.
+* **Open report / Open folder** — open the Excel report (start with its **Summary** sheet) or the
+  folder it was saved in.
 
 ## Matching rules
 
@@ -254,18 +265,13 @@ pip install -r requirements.txt
 
 # 🔄 Reset Function
 
-Click:
+Click **Reset** to:
 
-```
-🔄 Reset
-```
-
-This will:
-
-* Clear selected files
-* Reset save location
-* Reset progress bar
+* Clear the selected files and the save location
+* Clear the results panel and the progress bar
 * Allow fresh processing
+
+The report already written to disk is kept.
 
 ---
 
