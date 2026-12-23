@@ -23,13 +23,18 @@ The application provides a modern GUI, fast backend processing, and supports bot
 # 📁 Project Structure
 
 ```
-├── app.py                  GUI (customtkinter)
-├── processor.py            matching + report engine
-├── data_generation.py      synthetic sample generator
-├── airtrack_data.xlsx      sample Airtrack (RFI) input
-├── merged_ascii_data.xlsx  sample ASCII input
-├── final_ASCII.xlsx        sample report produced from the two above
-├── data/test/              test inputs with known answers + checker
+├── app.py                          GUI entry point (customtkinter)
+├── rfi_processor/
+│   ├── processor.py                matching + report engine
+│   └── readers.py                  Excel / CSV / text input readers
+├── scripts/data_generation.py      synthetic sample generator
+├── data/
+│   ├── samples/
+│   │   ├── airtrack_data.xlsx      sample Airtrack (RFI) input
+│   │   ├── merged_ascii_data.xlsx  sample ASCII input
+│   │   └── final_ASCII.xlsx        sample report produced from the two above
+│   └── test/                       test inputs with known answers + checker
+├── docs/flow.txt                   processing flow
 └── requirements.txt
 ```
 
@@ -37,13 +42,49 @@ The application provides a modern GUI, fast backend processing, and supports bot
 
 # ⚙️ Installation (Development Mode)
 
+**Requirements:** Python 3 (tested with Python 3.15). On Windows the Tkinter component must be
+installed with Python (it is included by default with the python.org installer).
+
+All commands are run from the project root folder.
+
 ## Step 1: Create virtual environment
 
-```bash
-python -m venv play
+The environment is called `play`. It is already listed in `.gitignore`.
+
+Windows (PowerShell):
+
+```powershell
+py -m venv play
 ```
 
-Activate:
+macOS / Linux:
+
+```bash
+python3 -m venv play
+```
+
+> On Windows, use `py` rather than `python`: if Python was not added to PATH, `python` opens the
+> Microsoft Store instead.
+
+## Step 2: Activate it
+
+Windows (PowerShell):
+
+```powershell
+.\play\Scripts\Activate.ps1
+```
+
+If PowerShell says running scripts is disabled, allow scripts for your user once, then activate again:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+Windows (Command Prompt):
+
+```bat
+play\Scripts\activate.bat
+```
 
 macOS / Linux:
 
@@ -51,32 +92,59 @@ macOS / Linux:
 source play/bin/activate
 ```
 
-Windows:
+Your prompt now starts with `(play)`. Run `deactivate` to leave the environment.
+
+## Step 3: Install dependencies
 
 ```bash
-play\Scripts\activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 ```
 
 ---
 
-## Step 2: Install dependencies
+# ▶️ Running from Source
+
+With the environment activated:
 
 ```bash
-pip install -r requirements.txt
+python app.py
+```
+
+The GUI window opens. To try it, use the sample files in `data/samples/`: select
+`airtrack_data.xlsx` as the Airtrack (RFI) file and `merged_ascii_data.xlsx` as the ASCII file.
+
+Without activating the environment, call its Python directly:
+
+```powershell
+.\play\Scripts\python.exe app.py      # Windows
+```
+
+```bash
+play/bin/python app.py                # macOS / Linux
 ```
 
 ---
 
 # 🏗 Build Executable
 
-Run the following command:
+With the environment activated, run:
+
+Windows (PowerShell):
+
+```powershell
+python -m PyInstaller app.py --noconsole --name "RFI-Flight ASCII Processor" --clean --collect-all customtkinter -y
+```
+
+macOS / Linux:
 
 ```bash
-pyinstaller app.py \
+python -m PyInstaller app.py \
 --windowed \
 --name "RFI-Flight ASCII Processor" \
 --clean \
---collect-all customtkinter
+--collect-all customtkinter \
+-y
 ```
 
 Executable will be generated in:
@@ -99,7 +167,7 @@ dist/RFI-Flight ASCII Processor.exe
 
 ---
 
-# ▶️ Running the Application
+# ▶️ Running the Executable
 
 Open the executable from:
 
@@ -129,7 +197,7 @@ Double-click to launch.
 * Pings between Appeared and Disappeared time are reported (**Found**). If there are none, pings
   within ±1 hour are reported and the row is marked **Margin only**.
 * **Position check** is *Consistent* when the median distance to the reported coordinates is
-  ≤ 150 km (`POSITION_TOLERANCE_KM` in `processor.py`), otherwise *Deviates*.
+  ≤ 150 km (`POSITION_TOLERANCE_KM` in `rfi_processor/processor.py`), otherwise *Deviates*.
 
 ---
 
@@ -143,9 +211,19 @@ Double-click to launch.
 
 ## Testing
 
+With the environment activated, from the project root:
+
+```bash
+python data/test/run_test.py               # runs the processor and checks the report
+```
+
+Every line should print `[PASS]`, ending with `All checks passed`. The report is written to
+`data/test/output/processed_test.xlsx`, which git ignores.
+
+The test inputs in `data/test/inputs/` are already committed. To regenerate them:
+
 ```bash
 python data/test/generate_test_inputs.py   # inputs with known answers
-python data/test/run_test.py               # runs the processor and checks the report
 ```
 
 ---
@@ -212,7 +290,8 @@ app.py
 Backend processing:
 
 ```
-processor.py
+rfi_processor/processor.py
+rfi_processor/readers.py
 ```
 
 Executable packaging:
@@ -227,6 +306,3 @@ pyinstaller
 
 Internal / Proprietary Tool
 Authorized use only.
-
-
-.\play-win\Scripts\python.exe -m PyInstaller app.py --noconsole --name "RFI-Flight ASCII Processor" --clean --collect-all customtkinter -y

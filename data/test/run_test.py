@@ -1,4 +1,4 @@
-"""Run processor.py on the generated test inputs and check the report.
+"""Run rfi_processor on the generated test inputs and check the report.
 
 Usage:  python data/test/run_test.py   (run generate_test_inputs.py first)
 Report: data/test/output/processed_test.xlsx (git-ignored)
@@ -11,8 +11,8 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1]))          # repo root, where processor.py lives
-from processor import process_files  # noqa: E402
+sys.path.insert(0, str(HERE.parents[1]))          # repo root, where rfi_processor/ lives
+from rfi_processor import process_files  # noqa: E402
 
 INPUTS = HERE / "inputs"
 OUTPUT = HERE / "output" / "processed_test.xlsx"
